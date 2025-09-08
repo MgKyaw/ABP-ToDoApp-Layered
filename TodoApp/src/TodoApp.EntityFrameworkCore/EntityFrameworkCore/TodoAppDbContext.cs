@@ -55,6 +55,8 @@ public class TodoAppDbContext :
     public DbSet<Tenant> Tenants { get; set; }
     public DbSet<TenantConnectionString> TenantConnectionStrings { get; set; }
 
+    public DbSet<TodoItem> TodoItems { get; set; }
+
     #endregion
 
     public TodoAppDbContext(DbContextOptions<TodoAppDbContext> options)
