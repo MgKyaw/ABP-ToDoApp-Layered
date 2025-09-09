@@ -29,4 +29,9 @@ public class TodoAppService : ApplicationService, ITodoAppService
 
         return new TodoItemDto { Id = todoItem.Id, Text = todoItem.Text };
     }
+
+    public async Task DeleteAsync(Guid id)
+    {
+        await _todoItemRepository.DeleteAsync(id);
+    }
 }
