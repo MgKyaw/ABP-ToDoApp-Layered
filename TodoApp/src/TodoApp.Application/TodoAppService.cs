@@ -22,4 +22,11 @@ public class TodoAppService : ApplicationService, ITodoAppService
         var items = await _todoItemRepository.GetListAsync();
         return items.Select(item => new TodoItemDto { Id = item.Id, Text = item.Text }).ToList();
     }
+
+    public async Task<TodoItemDto> CreateAsync(string text)
+    {
+        var todoItem = await _todoItemRepository.InsertAsync(new TodoItem { Text = text });
+
+        return new TodoItemDto { Id = todoItem.Id, Text = todoItem.Text };
+    }
 }
